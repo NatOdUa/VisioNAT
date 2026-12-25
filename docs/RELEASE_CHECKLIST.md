@@ -1,0 +1,21 @@
+# Release Checklist — VisioNAT v2.3.0
+
+Run in a clean isolated checkout with synthetic test configuration. Do not run live hardware tests against personal profiles or touch unresolved recovery journals.
+
+## One combined run
+- Commit the reviewed integration patch; verify its source hashes. Record HEAD.
+- Run `tools/Run-FinalChecks.ps1 -OutputDirectory <new evidence directory> -ISCC <installed ISCC.exe>`. It runs the full offline regression (including two legacy runs), builds both packages, and emits actual hashes. No website or GDI writes. Fix any failures before producing final artifacts.
+- In separate clean Windows 11 and Windows 10 22H2 x64 sessions run native tests, record OS build, GPU/driver, monitor topology and precise results. No live test against the personal production profile. Use controlled baseline and finally verify restoration.
+- On two physical SDR monitors test single-target application, external LUT ownership, reverse cleanup, real Alt+Tab, hotplug, sleep, tray start, crash/WAL recovery and bounded exit. Record each test separately. On a clone/mirror and HDR capable setup verify refusals, including mixed HDR/SDR and transitions; never write into ambiguous/HDR displays.
+- Enable DEV `--dpi-pmv2`. At 100/125/150/200%, mixed-DPI moves both directions: Simple/Full, Info, all dialogs, OSD, keyboard, 12 languages, six themes, small/negative-coordinate working areas. A/B preview must cancel on monitor/DPI change and restore. Narrator/UIA: actual slider values, accessible toggle state, button action, focus, Enter/Esc. Synthetic geometry is not evidence of native DPI or Narrator.
+- Test non-elevated/elevated repeated activation in a disposable VM, stale window, competing hotkeys, no second controller. Verify that no unrelated autostart or registry data is deleted.
+- Installer in VM: fresh non-admin install, legacy migration, same-version update, simulated newer PE refusal, unknown PE refusal, running-app refusal, optional shortcut, uninstall preserves config and recovery; verify both assets launch and match intended EXE. No real personal data.
+- Regenerate approved static site in a fresh local output directory, test 24 pages at 390px/1280px plus keyboard, QR payloads (no changes to owner data), strict CSP, no external requests, manifests and package hashes. Prior screenshots are labeled RC/demo; replace with new screenshots from the accepted final build if UI changes visibly.
+
+## Production build switches and publication
+
+Default build = closed network + system-DPI-aware fallback. DEV opt-in is not a production claim. Only after **native PMv2** acceptance, use `-ApprovePMv2` for final production build. Only after exact public site and repository routes are authorized, use `-ApprovePublicEndpoints`. These are explicit build flags, not INI or server-controlled switches. Run the combined checks again with the approved flags, and smoke-test the actual final packaged EXE. Auto-check remains opt-in; no binary auto-download. No public endpoint activation without owner consent. Keep `stable=none` until artifacts are final, immutable, downloadable and verified.
+
+Inspect the release commit for personal paths/profiles/credentials, run local regression and packaging checks, publish only approved source (clean orphan branch without `.github/workflows/*`) + final locally verified release assets and `SHA256SUMS_v2.3.0.txt` on GitHub (`https://github.com/NatOdUa/VisioNAT`). Deploy the static website bundle to `https://visionat.nat.od.ua/`, verify public pages and downloads first, remove staging `auth_basic`, and update `website/updates/stable.txt` atomically last. Do not claim code signing without a real certificate. Do not call Linux/macOS/Steam Deck/console supported until dedicated backends and native tests exist.
+
+A single consolidated verification ZIP should contain commit/source diff, final changed files, raw logs and exit codes, binaries, installer/portable, safe screenshots and test matrix with PASS/FAIL/NOT RUN, SHA256SUMS. Never include user configs, WAL payloads, credentials or session files. Keep under 500 MB when possible. Only after final acceptance, agree on merge, backup, canonical deployment and public tag. If a necessary environment is unavailable, record NOT RUN with reason; do not silently mark it passed.

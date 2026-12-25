@@ -1,0 +1,32 @@
+# Build output and local data; never publish user profiles or recovery evidence.
+/rc_build/
+/dev_build/
+/artifacts/
+/RELEASES/
+/.memory/
+/.vs/
+**/bin/
+**/obj/
+*.exe
+*.pdb
+*.dll
+*.log
+*.log.old
+*.bak
+*.bak.*
+*.pre-v220
+*.zip
+*.bin
+*.kept
+*.tmp
+profiles*.ini
+!tests/fixtures/*.ini
+.env*
+*.pfx
+*.p12
+*.key
+*.pem
+# Local update-check consent (not imported/exported with profiles)
+*.ini.updates
+__pycache__/
+*.pyc
