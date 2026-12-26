@@ -1,0 +1,372 @@
+using System;
+using System.Drawing;
+using System.Globalization;
+using System.Windows.Forms;
+
+namespace VisioNAT
+{
+    /// <summary>
+    /// Compact native WinForms tray quick-flyout popup (~304x284 logical px).
+    /// Auto-closes on Deactivate or Escape. Delegates all state mutations back to MainForm.
+    /// Strict C# 5 compatible.
+    /// </summary>
+    internal sealed class TrayFlyoutForm : Form
+    {
+        private readonly Panel pnlHeader;
+        private readonly Panel logoBox;
+        private readonly Label lblTitle;
+        private readonly Label lblGame;
+        private readonly DarkButton btnOpen;
+        private readonly DarkButton btnMaster;
+        private readonly DarkButton btnPause;
+        private readonly Label lblPreset;
+        private readonly DarkComboBox cbPreset;
+        private readonly Label lblGamma;
+        private readonly Label lblGammaVal;
+        private readonly DarkTrackBar tbGamma;
+        private readonly Label lblBacklight;
+        private readonly Label lblBacklightVal;
+        private readonly DarkTrackBar tbBacklight;
+        private readonly DarkButton btnRestore;
+
+        private readonly Action onToggleMaster;
+        private readonly Action onTogglePause;
+        private readonly Action<string> onSelectPreset;
+        private readonly Action<int> onGammaChanged;
+        private readonly Action<int> onBacklightChanged;
+        private readonly Action onRestoreColors;
+        private readonly Action onOpenWindow;
+
+        private bool syncing;
+        private bool showBacklight;
+        private int dpi = 96;
+
+        internal TrayFlyoutForm(
+            Action toggleMaster,
+            Action togglePause,
+            Action<string> selectPreset,
+            Action<int> gammaChanged,
+            Action restoreColors,
+            Action openWindow)
+            : this(toggleMaster, togglePause, selectPreset, gammaChanged, restoreColors, openWindow, null)
+        {
+        }
+
+        internal TrayFlyoutForm(
+            Action toggleMaster,
+            Action togglePause,
+            Action<string> selectPreset,
+            Action<int> gammaChanged,
+            Action restoreColors,
+            Action openWindow,
+            Action<int> backlightChanged)
+        {
+            onToggleMaster = toggleMaster;
+            onTogglePause = togglePause;
+            onSelectPreset = selectPreset;
+            onGammaChanged = gammaChanged;
+            onBacklightChanged = backlightChanged;
+            onRestoreColors = restoreColors;
+            onOpenWindow = openWindow;
+
+            this.FormBorderStyle = FormBorderStyle.None;
+            this.ShowInTaskbar = false;
+            this.TopMost = true;
+            this.StartPosition = FormStartPosition.Manual;
+            this.DoubleBuffered = true;
+            this.AutoScaleMode = AutoScaleMode.None;
+            this.Text = "VisioNAT";
+            Icon resolved = UiFontCache.ResolveAppIcon();
+            if (resolved != null) this.Icon = resolved;
+
+            pnlHeader = new Panel { TabStop = false };
+            logoBox = new Panel { TabStop = false };
+            logoBox.Paint += delegate(object s, PaintEventArgs e)
+            {
+                if (this.Icon != null)
+                {
+                    e.Graphics.InterpolationMode = System.Drawing.Drawing2D.InterpolationMode.HighQualityBicubic;
+                    e.Graphics.DrawIcon(this.Icon, logoBox.ClientRectangle);
+                }
+            };
+            lblTitle = new Label { Text = "VisioNAT", Font = UiFontCache.Get("Segoe UI", 9.5f, FontStyle.Bold), AutoSize = false, TextAlign = ContentAlignment.MiddleLeft };
+            btnOpen = new DarkButton { Font = UiFontCache.Get("Segoe UI", 8f, FontStyle.Bold), Cursor = Cursors.Hand };
+            btnOpen.Click += delegate { if (onOpenWindow != null) onOpenWindow(); this.Close(); };
+
+            lblGame = new Label { Font = UiFontCache.Get("Segoe UI", 8.25f), AutoEllipsis = true, TextAlign = ContentAlignment.MiddleLeft };
+
+            btnMaster = new DarkButton { Glyph = ButtonGlyph.Power, Font = UiFontCache.Get("Segoe UI", 8.25f, FontStyle.Bold), Cursor = Cursors.Hand };
+            btnMaster.Click += delegate { if (onToggleMaster != null) onToggleMaster(); };
+
+            btnPause = new DarkButton { Font = UiFontCache.Get("Segoe UI", 8.25f, FontStyle.Bold), Cursor = Cursors.Hand };
+            btnPause.Click += delegate { if (onTogglePause != null) onTogglePause(); };
+
+            lblPreset = new Label { Font = UiFontCache.Get("Segoe UI", 8f, FontStyle.Bold), AutoSize = false, TextAlign = ContentAlignment.MiddleLeft };
+            cbPreset = new DarkComboBox();
+            cbPreset.SelectionChangeCommitted += delegate
+            {
+                if (!syncing && cbPreset.SelectedItem != null && onSelectPreset != null)
+                    onSelectPreset(cbPreset.SelectedItem.ToString());
+            };
+
+            lblGamma = new Label { Font = UiFontCache.Get("Segoe UI", 8f, FontStyle.Bold), AutoSize = false, TextAlign = ContentAlignment.MiddleLeft };
+            lblGammaVal = new Label { Font = UiFontCache.Get("Segoe UI", 8.5f, FontStyle.Bold), AutoSize = false, TextAlign = ContentAlignment.MiddleRight };
+            tbGamma = new DarkTrackBar
+            {
+                Minimum = 30,
+                Maximum = 250,
+                Value = 100,
+                AccessibleValueFormatter = v => (v / 100.0).ToString("0.00", CultureInfo.InvariantCulture),
+                AccessibleValueParser = raw => DarkTrackBar.ParseGammaAccessibleValue(raw, 30, 250)
+            };
+            tbGamma.ValueChanged += delegate
+            {
+                if (syncing) return;
+                lblGammaVal.Text = (tbGamma.Value / 100.0).ToString("0.00", CultureInfo.InvariantCulture);
+                if (onGammaChanged != null) onGammaChanged(tbGamma.Value);
+            };
+
+            lblBacklight = new Label { Font = UiFontCache.Get("Segoe UI", 8f, FontStyle.Bold), AutoSize = false, TextAlign = ContentAlignment.MiddleLeft, Visible = false };
+            lblBacklightVal = new Label { Font = UiFontCache.Get("Segoe UI", 8.5f, FontStyle.Bold), AutoSize = false, TextAlign = ContentAlignment.MiddleRight, Visible = false };
+            tbBacklight = new DarkTrackBar
+            {
+                Minimum = 0,
+                Maximum = 100,
+                Value = 50,
+                Visible = false,
+                AccessibleValueFormatter = v => v.ToString(CultureInfo.InvariantCulture) + "%",
+                AccessibleValueParser = raw => DarkTrackBar.ParsePercentAccessibleValue(raw, 0, 100)
+            };
+            tbBacklight.ValueChanged += delegate
+            {
+                if (syncing) return;
+                lblBacklightVal.Text = tbBacklight.Value.ToString(CultureInfo.InvariantCulture) + "%";
+                if (onBacklightChanged != null) onBacklightChanged(tbBacklight.Value);
+            };
+            tbBacklight.MouseWheel += delegate(object s, MouseEventArgs me)
+            {
+                int step = me.Delta > 0 ? 5 : -5;
+                int next = Math.Max(tbBacklight.Minimum, Math.Min(tbBacklight.Maximum, tbBacklight.Value + step));
+                if (next != tbBacklight.Value) tbBacklight.Value = next;
+            };
+
+            btnRestore = new DarkButton { Glyph = ButtonGlyph.Restore, Font = UiFontCache.Get("Segoe UI", 8.25f, FontStyle.Bold), Cursor = Cursors.Hand };
+            btnRestore.Click += delegate { if (onRestoreColors != null) onRestoreColors(); };
+
+            pnlHeader.Controls.AddRange(new Control[] { logoBox, lblTitle, btnOpen });
+            this.Controls.AddRange(new Control[] {
+                pnlHeader, lblGame, btnMaster, btnPause,
+                lblPreset, cbPreset, lblGamma, lblGammaVal, tbGamma,
+                lblBacklight, lblBacklightVal, tbBacklight, btnRestore
+            });
+
+            this.Deactivate += delegate { if (!this.IsDisposed) this.Close(); };
+            LayoutForDpi(DpiGeometry.ForWindow(this));
+        }
+
+        private int U(int v) { return (int)Math.Round(v * (dpi / 96.0), MidpointRounding.AwayFromZero); }
+
+        private void LayoutForDpi(int targetDpi)
+        {
+            dpi = DpiGeometry.ClampDpi(targetDpi);
+            int w = U(352);
+            int h = showBacklight ? U(308) : U(256);
+            int pad = U(12);
+            int inner = w - 2 * pad;
+            this.ClientSize = new Size(w, h);
+
+            pnlHeader.SetBounds(0, 0, w, U(42));
+            logoBox.SetBounds(pad, U(11), U(20), U(20));
+            lblTitle.SetBounds(pad + U(26), U(10), U(130), U(22));
+            btnOpen.SetBounds(w - pad - U(92), U(7), U(92), U(28));
+
+            int y = U(50);
+            lblGame.SetBounds(pad, y, inner, U(20)); y += U(24);
+
+            int half = (inner - U(8)) / 2;
+            btnMaster.SetBounds(pad, y, half, U(32));
+            btnPause.SetBounds(pad + half + U(8), y, inner - half - U(8), U(32));
+            y += U(40);
+
+            lblPreset.SetBounds(pad, y, U(74), U(24));
+            cbPreset.LayoutDpi = dpi;
+            cbPreset.ItemHeight = U(22);
+            cbPreset.SetBounds(pad + U(76), y, inner - U(76), U(26));
+            y += U(34);
+
+            lblGamma.SetBounds(pad, y, inner - U(60), U(18));
+            lblGammaVal.SetBounds(w - pad - U(58), y, U(58), U(18));
+            y += U(20);
+            tbGamma.LayoutDpi = dpi;
+            tbGamma.SetBounds(pad, y, inner, U(24));
+            y += U(34);
+
+            lblBacklight.Visible = showBacklight;
+            lblBacklightVal.Visible = showBacklight;
+            tbBacklight.Visible = showBacklight;
+            if (showBacklight)
+            {
+                lblBacklight.SetBounds(pad, y, inner - U(56), U(18));
+                lblBacklightVal.SetBounds(w - pad - U(54), y, U(54), U(18));
+                y += U(20);
+                tbBacklight.LayoutDpi = dpi;
+                tbBacklight.SetBounds(pad, y, inner, U(24));
+                y += U(32);
+            }
+
+            btnRestore.SetBounds(pad, y, inner, U(32));
+        }
+
+        internal void PositionNearCursor()
+        {
+            Point pt = Cursor.Position;
+            Screen scr = Screen.FromPoint(pt);
+            Rectangle wa = scr.WorkingArea;
+            int x = pt.X - this.Width / 2;
+            int y = wa.Bottom - this.Height - U(8);
+            if (pt.Y < wa.Top + wa.Height / 2)
+                y = wa.Top + U(8);
+            Rectangle fitted = UiPresentation.Fit(new Rectangle(x, y, this.Width, this.Height), wa);
+            this.Location = fitted.Location;
+        }
+
+        internal void SyncState(GameProfile target, bool masterOn, int pauseRemainingMins, int gammaSliderVal)
+        {
+            SyncState(target, masterOn, pauseRemainingMins, gammaSliderVal, null, null);
+        }
+
+        internal void SyncState(GameProfile target, bool masterOn, int pauseRemainingMins, int gammaSliderVal,
+            int? hwBrightnessPct, string hwSource)
+        {
+            syncing = true;
+            try
+            {
+                bool wantBacklight = hwBrightnessPct.HasValue;
+                if (wantBacklight != showBacklight)
+                {
+                    showBacklight = wantBacklight;
+                    LayoutForDpi(dpi);
+                    if (this.Visible) PositionNearCursor();
+                }
+
+                ThemeDefinition t = ThemeManager.CurrentTheme;
+                this.BackColor = t.WindowBack;
+                pnlHeader.BackColor = t.HeaderBack;
+                lblTitle.ForeColor = t.TextPrimary;
+                lblGame.ForeColor = t.TextSecondary;
+                lblPreset.ForeColor = t.TextPrimary;
+                lblGamma.ForeColor = t.TextPrimary;
+                lblGammaVal.ForeColor = UiContrast.Readable(t.Accent, t.WindowBack);
+                lblBacklight.ForeColor = t.TextPrimary;
+                lblBacklightVal.ForeColor = UiContrast.Readable(t.Accent, t.WindowBack);
+
+                btnOpen.Text = Localization.Tr("FlyoutOpen");
+                btnOpen.ApplyTheme(t);
+
+                btnMaster.Text = StripLeadingBullet(Localization.Tr(masterOn ? "MasterOn" : "MasterOff"));
+                btnMaster.ApplyTheme(t, isSuccess: masterOn);
+                if (!masterOn)
+                {
+                    Color offBorder = Color.FromArgb(245, 158, 11);
+                    btnMaster.BorderColor = offBorder;
+                    btnMaster.ForeColor = UiContrast.Readable(offBorder, btnMaster.NormalColor);
+                }
+
+                btnPause.Text = pauseRemainingMins > 0
+                    ? string.Format(Localization.Tr("TrayResumePause"), pauseRemainingMins)
+                    : Localization.Tr("FlyoutPause1h");
+                btnPause.ApplyTheme(t);
+                if (pauseRemainingMins > 0)
+                {
+                    Color warn = Color.FromArgb(245, 158, 11);
+                    btnPause.BorderColor = warn;
+                    btnPause.ForeColor = UiContrast.Readable(warn, btnPause.NormalColor);
+                }
+
+                lblPreset.Text = Localization.Tr("PresetLabel");
+                lblGamma.Text = Localization.Tr("GammaLabel");
+                btnRestore.Text = Localization.Tr("UiRestore");
+                btnRestore.ApplyTheme(t, isDanger: true);
+
+                cbPreset.ApplyTheme(t);
+                cbPreset.Items.Clear();
+                if (target != null)
+                {
+                    lblGame.Text = target.IsDesktop ? Localization.Tr("DesktopProfileName") : target.Name;
+                    foreach (ColorPreset p in target.Presets)
+                        cbPreset.Items.Add(p.Name);
+                    int sel = 0;
+                    for (int i = 0; i < target.Presets.Count; i++)
+                    {
+                        if (string.Equals(target.Presets[i].Name, target.SelectedPresetName, StringComparison.OrdinalIgnoreCase))
+                        {
+                            sel = i;
+                            break;
+                        }
+                    }
+                    if (cbPreset.Items.Count > 0) cbPreset.SelectedIndex = sel;
+                }
+                else
+                {
+                    lblGame.Text = "—";
+                }
+
+                tbGamma.ApplyTheme(t);
+                int clamped = Math.Max(tbGamma.Minimum, Math.Min(tbGamma.Maximum, gammaSliderVal));
+                tbGamma.Value = clamped;
+                lblGammaVal.Text = (clamped / 100.0).ToString("0.00", CultureInfo.InvariantCulture);
+
+                if (showBacklight && hwBrightnessPct.HasValue)
+                {
+                    string src = string.IsNullOrEmpty(hwSource) ? "DDC/CI" : hwSource;
+                    lblBacklight.Text = string.Format("{0} ({1})", Localization.Tr("FlyoutHwBrightness"), src);
+                    tbBacklight.ApplyTheme(t);
+                    int bp = Math.Max(0, Math.Min(100, hwBrightnessPct.Value));
+                    tbBacklight.Value = bp;
+                    lblBacklightVal.Text = bp.ToString(CultureInfo.InvariantCulture) + "%";
+                }
+
+                if (this.IsHandleCreated) UiFontCache.ApplyWindowChrome(this, t);
+            }
+            finally
+            {
+                syncing = false;
+            }
+        }
+
+        private static string StripLeadingBullet(string s)
+        {
+            if (string.IsNullOrEmpty(s)) return s;
+            return s.TrimStart('●', '○', '•', ' ');
+        }
+
+        protected override void OnHandleCreated(EventArgs e)
+        {
+            base.OnHandleCreated(e);
+            UiFontCache.ApplyWindowChrome(this, ThemeManager.CurrentTheme);
+        }
+
+        protected override void OnPaint(PaintEventArgs e)
+        {
+            base.OnPaint(e);
+            ThemeDefinition t = ThemeManager.CurrentTheme;
+            if (t != null)
+            {
+                using (Pen p = new Pen(t.CardBorder, 1))
+                {
+                    e.Graphics.DrawRectangle(p, 0, 0, this.ClientSize.Width - 1, this.ClientSize.Height - 1);
+                }
+            }
+        }
+
+        protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
+        {
+            if (keyData == Keys.Escape)
+            {
+                this.Close();
+                return true;
+            }
+            return base.ProcessCmdKey(ref msg, keyData);
+        }
+    }
+}

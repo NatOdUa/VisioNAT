@@ -1,0 +1,42 @@
+name: Windows build and non-hardware regression
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build production (public endpoints enabled)
+        shell: cmd
+        run: build_windows.bat --public-approved
+      - name: Build diagnostic tools
+        shell: cmd
+        run: tests\build_v22_diagnostics_tools.bat
+      - name: Regression (no live GDI)
+        shell: cmd
+        run: tests\run_v22_dev_tests.bat
+      - name: Release and migration tests
+        shell: cmd
+        run: tests\run_v220_rc_tests.bat
+      - name: Project metadata tests
+        shell: cmd
+        run: tests\run_project_info_tests.bat
+      - name: Update manifest, consent and scheduling tests (offline)
+        shell: cmd
+        run: tests\run_update_check_tests.bat
+      - name: Core safety tests
+        shell: cmd
+        run: tests\run_stage1_safety_tests.bat
+      - name: UI presentation tests
+        shell: cmd
+        run: tests\run_stage2_ui_tests.bat
+      - name: Lifecycle and hotkey tests
+        shell: cmd
+        run: tests\run_stage3_lifecycle_tests.bat
+      - name: DPI geometry tests
+        shell: cmd
+        run: tests\run_stage3b_dpi_tests.bat
+      - name: Dialogs, accessibility and update cancellation tests
+        shell: cmd
+        run: tests\run_stage_final_tests.bat

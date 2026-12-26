@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://visionat.nat.od.ua/sitemap.xml
