@@ -1,0 +1,9 @@
+# Architecture and porting notes
+
+- `Program` owns shared single-instance guard, startup, log, recovery initialization and hardware lane. Preserve existing mutex, broadcast, autostart and journal compatibility.
+- `MainForm`, `AdvancedPresetDialog`, `RecoveryDialog`, `HardwareDiagnosticsDialog`: WinForms UI. `GameWatcher`, `GameScanner`, `HotkeyManager`, `InGameOSD`, `AudioFeedback`, `ThemeManager`: Windows-specific integration.
+- `LutMath`, `AdvancedLutMath`, `AdvancedPresetOptions`: reusable mathematical model; currently ramp container is tied to GammaEngine. Extract pure ramp DTO and resampling in future, keep known-answer tests. Do not change existing LUT quantization in branding release.
+- `HardwareWorkQueue`, `HardwareRuntime`, `GammaEngine` / `IDisplayBackend`: serial writes, owner pinning, topology, HDR checks, cancellation and baseline verification. Existing interface still depends on Windows handles, structs and Screen; a new UI alone is not a port.
+- `CrashRecoveryJournal`, `RecoveryEvidence`, `HardwarePreviewSession`: WAL, consent, hardware identity, watchdog. Do not reuse Windows evidence file across a different OS, provider or output. Real readback capability differs by API.
+
+Future abstraction: Core (pure math, versioned profiles, scheduler, tests) + platform backends + desktop host. Capability model per output: readback, write LUT, identity, HDR known/unknown, automatic restore, exclusive ownership, foreground tracking, global shortcuts, DDC/CI. Fail closed on missing capability. Backend-specific journals and recovery rules. Linux X11 (XRandR), wlroots gamma-control, KDE/GNOME separate implementations; macOS CoreGraphics with tested limitations. Candidate UI tech Avalonia / native UI; prototype before migration. Do not rewrite accepted Windows frontend yet. Android/iOS can be remote controllers with local user consent and authenticated IPC later; not root/system-wide color hacking.

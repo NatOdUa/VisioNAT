@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VisioNAT — SDR-гама, Dark Boost та керування кольором для Windows 10/11</title>
+  <meta name="description" content="Безкоштовна open-source утиліта в треї для Windows 10/11: SDR-гама, яскравість, контраст, Dark Boost, Night Shield, ігрові профілі та безпечне відновлення калібрування.">
+  <meta name="theme-color" content="#070b14">
+  <meta name="referrer" content="no-referrer">
+  
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'">
+  <link rel="canonical" href="https://visionat.nat.od.ua/uk/">
+  <link rel="alternate" hreflang="en" href="https://visionat.nat.od.ua/"><link rel="alternate" hreflang="ru" href="https://visionat.nat.od.ua/ru/"><link rel="alternate" hreflang="uk" href="https://visionat.nat.od.ua/uk/"><link rel="alternate" hreflang="de" href="https://visionat.nat.od.ua/de/"><link rel="alternate" hreflang="fr" href="https://visionat.nat.od.ua/fr/"><link rel="alternate" hreflang="es" href="https://visionat.nat.od.ua/es/"><link rel="alternate" hreflang="pt" href="https://visionat.nat.od.ua/pt/"><link rel="alternate" hreflang="pl" href="https://visionat.nat.od.ua/pl/"><link rel="alternate" hreflang="it" href="https://visionat.nat.od.ua/it/"><link rel="alternate" hreflang="zh" href="https://visionat.nat.od.ua/zh/"><link rel="alternate" hreflang="ja" href="https://visionat.nat.od.ua/ja/"><link rel="alternate" hreflang="ko" href="https://visionat.nat.od.ua/ko/"><link rel="alternate" hreflang="x-default" href="https://visionat.nat.od.ua/">
+  <link rel="icon" type="image/x-icon" href="../assets/favicon.ico">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="VisioNAT">
+  <meta property="og:locale" content="uk_UA">
+  <meta property="og:title" content="VisioNAT — SDR-гама, Dark Boost та керування кольором для Windows 10/11">
+  <meta property="og:description" content="Безкоштовна open-source утиліта в треї для Windows 10/11: SDR-гама, яскравість, контраст, Dark Boost, Night Shield, ігрові профілі та безпечне відновлення калібрування.">
+  <meta property="og:url" content="https://visionat.nat.od.ua/uk/">
+  <meta property="og:image" content="https://visionat.nat.od.ua/assets/screenshots/full.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../assets/style.css?v=2.4.0">
+</head>
+<body data-copied-text="Скопійовано!">
+  <a class="skip-link" href="#main">Перейти до вмісту</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../uk/index.html">
+        <img src="../assets/logo.svg" alt="VisioNAT" width="32" height="32">
+        <span>VisioNAT</span>
+      </a>
+      <nav aria-label="Main">
+        <ul class="nav-links" id="nav-links">
+          <li><a href="#compare">Порівняння</a></li><li><a href="#gallery">Інтерфейс</a></li><li><a href="#features">Можливості</a></li><li><a href="#safety">Безпека</a></li><li><a href="#guide">Як користуватися</a></li><li><a href="#downloads">Завантажити</a></li><li><a href="#faq">FAQ</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <label class="sr-only" for="lang-select">Language</label>
+        <select id="lang-select" class="lang-select" aria-label="Language"><option value="../index.html">EN · English</option><option value="../ru/index.html">RU · Русский</option><option value="../uk/index.html" selected>UK · Українська</option><option value="../de/index.html">DE · Deutsch</option><option value="../fr/index.html">FR · Français</option><option value="../es/index.html">ES · Español</option><option value="../pt/index.html">PT · Português</option><option value="../pl/index.html">PL · Polski</option><option value="../it/index.html">IT · Italiano</option><option value="../zh/index.html">ZH · 中文</option><option value="../ja/index.html">JA · 日本語</option><option value="../ko/index.html">KO · 한국어</option></select>
+        <a class="btn btn-ghost btn-sm header-github" href="https://github.com/NatOdUa/VisioNAT" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a class="btn btn-primary btn-sm header-dl" href="#downloads">Завантажити</a>
+        <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-expanded="false" aria-controls="nav-links" aria-label="Menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-eyebrow">Windows 10 / 11 • v2.4.0 • MIT Open Source</div>
+          <h1>Деталі в темряві — без Alt-Tab</h1>
+          <p class="hero-sub">Легка утиліта в треї для SDR-гами, яскравості, контрасту, Dark Boost і Night Shield. Автоматично перемикає профілі, захищає кольори лінивим watchdog та оновлюється в 1 клік з автовідкатом.</p>
+          <div class="hero-cta"><a class="btn btn-primary" href="https://github.com/NatOdUa/VisioNAT/releases/download/v2.4.0/VisioNAT-2.4.0-windows-setup.exe" rel="noopener noreferrer">Завантажити інсталятор (.exe)</a><a class="btn btn-secondary" href="https://github.com/NatOdUa/VisioNAT/releases/download/v2.4.0/VisioNAT-2.4.0-windows-portable.zip" rel="noopener noreferrer">Portable ZIP</a><a class="btn btn-ghost" href="#compare">Спробувати слайдер</a></div>
+          <ul class="hero-badges"><li>v2.4.0</li><li>MIT ліцензія</li><li>Win32 GDI</li><li>Watchdog + відкат</li><li>0% CPU у простої</li><li>12 мов · 7 тем</li></ul>
+        </div>
+        <div class="hero-media"><div class="video-frame"><img src="../assets/screenshots/full.png" width="580" height="740" alt="VisioNAT UI"></div><div class="media-bar"><span class="media-caption">Реальний робочий стіл Win11, A/B-порівняння, 7 тем (вкл. Liquid Glass) і жива крива LUT</span><a class="btn btn-secondary btn-sm" href="#compare">Спробувати слайдер</a></div></div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="compare">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">Інтерактивне порівняння</span>
+          <h2>Потягни слайдер — оціни LUT наживо</h2>
+          <p>Рухай розділювач по темній сцені або змінюй повзунки нижче. Зображення перераховується прямо в браузері за тією ж математикою гами, Dark Boost, S-кривої та Night Shield, що й у VisioNAT.</p>
+        </div>
+        <div class="compare-shell">
+          <div class="compare-stage" id="compare-stage">
+            <img class="compare-raw" id="compare-raw-img" src="../assets/compare_raw.webp" width="1280" height="720" alt="До · Standard 1.00">
+            <canvas class="compare-after" id="compare-canvas" width="960" height="540" aria-label="Після · VisioNAT"></canvas>
+            <span class="compare-badge before">До · Standard 1.00</span>
+            <span class="compare-badge after" id="compare-after-badge">Після · VisioNAT</span>
+            <input class="compare-range" id="compare-split" type="range" min="5" max="95" value="50" aria-label="Інтерактивне порівняння">
+            <div class="compare-divider" aria-hidden="true"><div class="compare-handle">↔</div></div>
+          </div>
+          <div class="compare-controls">
+            <div class="compare-deck">
+              <div class="preset-row">
+                <button type="button" class="preset-btn is-active" data-lut-preset="shadow">Shadow Boost</button>
+                <button type="button" class="preset-btn" data-lut-preset="tactical">Tactical S-Curve</button>
+                <button type="button" class="preset-btn" data-lut-preset="night">Night Shield</button>
+                <button type="button" class="preset-btn" data-lut-preset="standard">Standard 1.00</button>
+                <span class="compare-hint">Тягни ↔ або стрілки ←/→</span>
+              </div>
+              <div class="slider-grid">
+                <label class="ctrl-box" for="lut-gamma">
+                  <div class="ctrl-top"><span>Гама</span><output id="out-gamma">1.68</output></div>
+                  <input id="lut-gamma" type="range" min="0.80" max="2.40" step="0.02" value="1.68">
+                </label>
+                <label class="ctrl-box" for="lut-dark">
+                  <div class="ctrl-top"><span>Dark Boost</span><output id="out-dark">55%</output></div>
+                  <input id="lut-dark" type="range" min="0" max="100" step="1" value="55">
+                </label>
+                <label class="ctrl-box" for="lut-kelvin">
+                  <div class="ctrl-top"><span>Night Shield</span><output id="out-kelvin">6500K</output></div>
+                  <input id="lut-kelvin" type="range" min="4500" max="6500" step="100" value="6500">
+                </label>
+              </div>
+              <div class="ctrl-row">
+                <label class="toggle-label" for="lut-scurve">
+                  <input id="lut-scurve" type="checkbox" checked>
+                  <span>S-крива</span>
+                </label>
+                <button type="button" class="btn btn-secondary btn-sm" id="copy-preset-code" data-copied-preset="Код скопійовано! Натисніть «Імпорт» у VisioNAT.">Скопіювати код пресета для VisioNAT</button>
+              </div>
+            </div>
+            <div class="lut-card">
+              <div class="lut-card-head"><span>ЖИВА КРИВА LUT</span><strong id="lut-graph-mode">S-Curve</strong></div>
+              <canvas id="lut-graph-canvas" width="320" height="200" aria-hidden="true"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="gallery">
+      <div class="container" data-tabs>
+        <div class="section-head">
+          <span class="section-tag">Інтерфейс і теми</span>
+          <h2>Компактно в грі, максимум контролю під час налаштування</h2>
+          <p>Натисни на будь-який скриншот для перегляду в повному розмірі. Перемикайся між простим і повним режимами без втрати налаштувань.</p>
+        </div>
+        <div class="tabs" role="tablist" aria-label="Інтерфейс і теми">
+          <button type="button" class="tab-btn" role="tab" id="tab-modes" aria-controls="panel-modes" aria-selected="true" tabindex="0">Режими UI</button>
+          <button type="button" class="tab-btn" role="tab" id="tab-themes" aria-controls="panel-themes" aria-selected="false" tabindex="-1">7 тем</button>
+          <button type="button" class="tab-btn" role="tab" id="tab-settings" aria-controls="panel-settings" aria-selected="false" tabindex="-1">Налаштування й інфо</button>
+        </div>
+        <div class="tab-panel" role="tabpanel" id="panel-modes" aria-labelledby="tab-modes">
+          <div class="gallery-grid"><figure class="shot-card"><button type="button" class="shot-trigger" data-lightbox="../assets/screenshots/compact.png" data-title="Простий режим — повзунки, вибір гри та пресета"><img src="../assets/screenshots/compact.png" alt="Простий режим — повзунки, вибір гри та пресета" loading="lazy" width="640" height="480"></button><figcaption>Простий режим — повзунки, вибір гри та пресета</figcaption></figure><figure class="shot-card"><button type="button" class="shot-trigger" data-lightbox="../assets/screenshots/full.png" data-title="Повний режим — крива LUT, пресети та A/B"><img src="../assets/screenshots/full.png" alt="Повний режим — крива LUT, пресети та A/B" loading="lazy" width="640" height="480"></button><figcaption>Повний режим — крива LUT, пресети та A/B</figcaption></figure><figure class="shot-card"><button type="button" class="shot-trigger" data-lightbox="../assets/screenshots/full.png" data-title="Дод. криві — Dark Boost і Night Shield"><img src="../assets/screenshots/full.png" alt="Дод. криві — Dark Boost і Night Shield" loading="lazy" width="640" height="480"></button><figcaption>Дод. криві — Dark Boost і Night Shield</figcaption></figure><figure class="shot-card"><button type="button" class="shot-trigger" data-lightbox="../assets/screenshots/full.png" data-title="Ігровий OSD — компактний індикатор"><img src="../assets/screenshots/full.png" alt="Ігровий OSD — компактний індикатор" loading="lazy" width="640" height="480"></button><figcaption>Ігровий OSD — компактний індикатор</figcaption></figure><figure class="shot-card"><button type="button" class="shot-trigger" data-lightbox="../assets/screenshots/full.png" data-title="Швидка панель трею — яскравість DDC/CI"><img src="../assets/screenshots/full.png" alt="Швидка панель трею — яскравість DDC/CI" loading="lazy" width="640" height="480"></button><figcaption>Швидка панель трею — яскравість DDC/CI</figcaption></figure></div>
+        </div>
+        <div class="tab-panel" role="tabpanel" id="panel-themes" aria-labelledby="tab-themes" hidden>
+          <div class="gallery-grid"><figure class="shot-card"><button type="button" class="shot-trigger" data-lightbox="../assets/screenshots/full.png" data-title="Tokyo Night (за замовчуванням)"><img src="../assets/screenshots/full.png" alt="Tokyo Night (за замовчуванням)" loading="lazy" width="640" height="480"></button><figcaption>Tokyo Night (за замовчуванням)</figcaption></figure><figure class="shot-card"><button type="button" class="shot-trigger" data-lightbox="../assets/screenshots/full.png" data-title="Steam Dark"><img src="../assets/screenshots/full.png" alt="Steam Dark" loading="lazy" width="640" height="480"></button><figcaption>Steam Dark</figcaption></figure><figure class="shot-card"><button type="button" class="shot-trigger" data-lightbox="../assets/screenshots/full.png" data-title="OLED True Black"><img src="../assets/screenshots/full.png" alt="OLED True Black" loading="lazy" width="640" height="480"></button><figcaption>OLED True Black</figcaption></figure><figure class="shot-card"><button type="button" class="shot-trigger" data-lightbox="../assets/screenshots/full.png" data-title="Nord Frost"><img src="../assets/screenshots/full.png" alt="Nord Frost" loading="lazy" width="640" height="480"></button><figcaption>Nord Frost</figcaption></figure><figure class="shot-card"><button type="button" class="shot-trigger" data-lightbox="../assets/screenshots/full.png" data-title="Cyberpunk"><img src="../assets/screenshots/full.png" alt="Cyberpunk" loading="lazy" width="640" height="480"></button><figcaption>Cyberpunk</figcaption></figure><figure class="shot-card"><button type="button" class="shot-trigger" data-lightbox="../assets/screenshots/full.png" data-title="Світла тема"><img src="../assets/screenshots/full.png" alt="Світла тема" loading="lazy" width="640" height="480"></button><figcaption>Світла тема</figcaption></figure><figure class="shot-card"><button type="button" class="shot-trigger" data-lightbox="../assets/screenshots/full.png" data-title="Liquid Glass (Win11 Mica)"><img src="../assets/screenshots/full.png" alt="Liquid Glass (Win11 Mica)" loading="lazy" width="640" height="480"></button><figcaption>Liquid Glass (Win11 Mica)</figcaption></figure></div>
+        </div>
+        <div class="tab-panel" role="tabpanel" id="panel-settings" aria-labelledby="tab-settings" hidden>
+          <div class="gallery-grid"><figure class="shot-card"><button type="button" class="shot-trigger" data-lightbox="../assets/screenshots/full.png" data-title="Налаштування — гарячі клавіші, автозапуск та оновлення"><img src="../assets/screenshots/full.png" alt="Налаштування — гарячі клавіші, автозапуск та оновлення" loading="lazy" width="640" height="480"></button><figcaption>Налаштування — гарячі клавіші, автозапуск та оновлення</figcaption></figure><figure class="shot-card"><button type="button" class="shot-trigger" data-lightbox="../assets/screenshots/full.png" data-title="Інфо та офлайн-підтримка (14 каналів)"><img src="../assets/screenshots/full.png" alt="Інфо та офлайн-підтримка (14 каналів)" loading="lazy" width="640" height="480"></button><figcaption>Інфо та офлайн-підтримка (14 каналів)</figcaption></figure><figure class="shot-card"><button type="button" class="shot-trigger" data-lightbox="../assets/screenshots/full.png" data-title="Повний режим — лінійна крива"><img src="../assets/screenshots/full.png" alt="Повний режим — лінійна крива" loading="lazy" width="640" height="480"></button><figcaption>Повний режим — лінійна крива</figcaption></figure></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="features">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">Можливості</span>
+          <h2>Створено для чіткості, безпеки та тиші</h2>
+          <p>Жодного зайвого навантаження у фоні, акаунтів чи інжекцій. Чистий Win32 GDI, який береже монітор і приватність.</p>
+        </div>
+        <div class="bento-grid"><article class="feature-card"><div class="feature-icon" aria-hidden="true">⚡</div><h3>Чистий Win32 GDI</h3><p>Апаратна таблиця LUT через SetDeviceGammaRamp без DLL-інжекцій, хуків API і просідань FPS.</p></article><article class="feature-card"><div class="feature-icon" aria-hidden="true">🎯</div><h3>Авто-профілі під ігри</h3><p>Прив’язка за повним шляхом до .exe, автоперемикання пресетів і повернення кольорів на робочому столі.</p></article><article class="feature-card"><div class="feature-icon" aria-hidden="true">📈</div><h3>S-крива · Dark Boost · Night Shield</h3><p>Витягуй деталі в глибоких тінях без пересвіту, додавай контраст і теплий фільтр для ночі.</p></article><article class="feature-card"><div class="feature-icon" aria-hidden="true">🛡️</div><h3>SDR Guard і блок HDR</h3><p>Автоматично визначає HDR-екрани та стороннє калібрування і блокує небезпечний запис LUT.</p></article><article class="feature-card"><div class="feature-icon" aria-hidden="true">🔄</div><h3>Лінивий Watchdog і 1-клік оновлення</h3><p>Сторож (0% CPU) поверне кольори навіть при примусовому завершенні (плюс CLI --restore / --try). Оновлення в 1 клік перевіряє SHA-256 і відкочує .prev при збої.</p></article><article class="feature-card"><div class="feature-icon" aria-hidden="true">🎨</div><h3>7 тем · Панель трею · 0% телеметрії</h3><p>Тема Liquid Glass (Win11 Mica), швидка панель у треї, середній клік Увімк/Вимк, пауза 1г, розклад Night Shield і автопауза в редакторах.</p></article></div>
+        <div class="bench-strip" aria-label="Реальні заміри ресурсів">
+          <div class="bench-card"><div class="bench-val">664 KB</div><div class="bench-lbl">Єдиний EXE (679 424 Б)</div></div>
+          <div class="bench-card"><div class="bench-val">481 ms</div><div class="bench-lbl">Холодний старт (медіана з 3)</div></div>
+          <div class="bench-card"><div class="bench-val">28.8 MB</div><div class="bench-lbl">RAM у треї (Private / 47.2 МБ WS)</div></div>
+          <div class="bench-card"><div class="bench-val">0.0%</div><div class="bench-lbl">CPU у простої (0.0 мс за 5 с)</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="safety">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">Сумісність і захист</span>
+          <h2>Передбачувана робота на будь-якому моніторі</h2>
+          <p>Обережна взаємодія зі стандартним калібруванням Windows.</p>
+        </div>
+        <div class="compat-grid"><div class="compat-row compat-head"><div>Параметр</div><div>Статус</div><div>Як працює</div></div><div class="compat-row"><div class="compat-name">Windows 11 SDR</div><div class="compat-status">✅ Перевірено</div><div class="compat-desc">Основна протестована база (x64, .NET 4.8 / 4.8.1 вбудовано).</div></div><div class="compat-row"><div class="compat-name">Windows 10 SDR</div><div class="compat-status">ℹ️ Підтримується</div><div class="compat-desc">Сумісна архітектура; потрібен .NET Framework 4.8.</div></div><div class="compat-row"><div class="compat-name">HDR-монітори</div><div class="compat-status">🛡️ Захист</div><div class="compat-desc">Запис LUT автоматично блокується, щоб не зламати HDR-гаму.</div></div><div class="compat-row"><div class="compat-name">Античити ігор</div><div class="compat-status">🛡️ Без хуків</div><div class="compat-desc">Немає інжекцій і перехоплень API (завжди перевіряй правила гри).</div></div><div class="compat-row"><div class="compat-name">Після збоїв</div><div class="compat-status">✅ Авто-повернення</div><div class="compat-desc">Тихе відновлення за WAL-журналом без зайвих вікон.</div></div><div class="compat-row"><div class="compat-name">Приватність</div><div class="compat-status">✅ Локально</div><div class="compat-desc">Без акаунтів і телеметрії; перевірка оновлень вимкнена за замовчуванням.</div></div></div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="guide">
+      <div class="container" data-tabs>
+        <div class="section-head">
+          <span class="section-tag">Як користуватися</span>
+          <h2>Налаштування, керування й оновлення VisioNAT</h2>
+          <p>Обери вкладку: швидкий старт, гарячі клавіші, профілі ігор або безпечне оновлення.</p>
+        </div>
+        <div class="tabs" role="tablist" aria-label="Як користуватися"><button type="button" class="tab-btn" role="tab" id="gtab-0" aria-controls="gpanel-0" aria-selected="true" tabindex="0">Швидкий старт</button><button type="button" class="tab-btn" role="tab" id="gtab-1" aria-controls="gpanel-1" aria-selected="false" tabindex="-1">Гарячі клавіші</button><button type="button" class="tab-btn" role="tab" id="gtab-2" aria-controls="gpanel-2" aria-selected="false" tabindex="-1">Профілі та SDR Guard</button><button type="button" class="tab-btn" role="tab" id="gtab-3" aria-controls="gpanel-3" aria-selected="false" tabindex="-1">Як оновити</button></div>
+        <div class="tab-panel guide-card" role="tabpanel" id="gpanel-0" aria-labelledby="gtab-0"><h3>Швидкий старт за 1 хвилину</h3><ol class="guide-list"><li>Запусти VisioNAT-2.4.0-windows-setup.exe (без прав адміністратора) або розпакуй Portable ZIP у папку з правом запису й відкрий VisioNAT.exe.</li><li>Обери гру або [Робочий стіл] у списку та плавно налаштуй Гаму й Dark Boost у простому режимі.</li><li>Вмикай і вимикай ефект кнопкою Майстер (Ctrl+F10). «Повернути кольори» або вихід із трею завжди повертають початкове калібрування.</li></ol><pre class="code-block"><code>VisioNAT.exe -minimized   # запуск одразу в трей</code></pre></div><div class="tab-panel guide-card" role="tabpanel" id="gpanel-1" aria-labelledby="gtab-1" hidden><h3>Гарячі клавіші та керування</h3><ol class="guide-list"><li>Ctrl+F10 — миттєве ввімкнення/вимкнення Майстра прямо в грі.</li><li>Ctrl+Shift+F10 — перемкнути наступний пресет для активного профілю.</li><li>Ctrl+F11 / Ctrl+F12 — змінювати гаму з кроком ±0.02 (з компактним OSD). Ctrl + колесо миші над вікном — прозорість інтерфейсу.</li></ol><pre class="code-block"><code>Ctrl+F10 (Увімк/Вимк)  •  Ctrl+Shift+F10 (Пресет)  •  Ctrl+F11/F12 (γ ±0.02)</code></pre></div><div class="tab-panel guide-card" role="tabpanel" id="gpanel-2" aria-labelledby="gtab-2" hidden><h3>Авто-профілі ігор і захист HDR</h3><ol class="guide-list"><li>Натисни «+» поруч із грою у простому режимі (або «Автопошук» / «+ Файл .exe» у повному), щоб прив’язати точний шлях до гри.</li><li>Під час запуску гри профіль вмикається сам, а при Alt-Tab на робочий стіл повертаються нейтральні кольори.</li><li>Якщо монітор у HDR або калібруванням володіє інша програма, SDR Guard безпечно блокує запис LUT.</li></ol><pre class="code-block"><code>Профілі зберігаються локально в profiles.ini поруч із VisioNAT.exe</code></pre></div><div class="tab-panel guide-card" role="tabpanel" id="gpanel-3" aria-labelledby="gtab-3" hidden><h3>Як безпечно оновити (зберігши профілі)</h3><ol class="guide-list"><li>Спочатку штатно закрий стару версію через Вихід у треї та переконайся, що кольори повернулися.</li><li>Запусти новий Setup EXE (або розпакуй новий Portable ZIP в окрему папку й перенеси свій profiles.ini).</li><li>Перед запуском можна звірити SHA-256 за SHA256SUMS_v2.4.0.txt. Інсталятор захищає від випадкового відкату та зберігає профілі.</li></ol><pre class="code-block"><code>Get-FileHash .\VisioNAT-2.4.0-windows-setup.exe -Algorithm SHA256</code></pre></div>
+      </div>
+    </section>
+
+    <section class="section" id="downloads">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">Завантажити</span>
+          <h2>Перевірені збірки для Windows 10/11 (x64)</h2>
+          <p>Безкоштовно та open source за ліцензією MIT. Контрольні суми публікуються в кожному релізі на GitHub.</p>
+        </div>
+        <div class="download-grid"><article class="dl-card featured"><h3>Інсталятор Windows</h3><p>Рекомендований варіант. Inno Setup на користувача (без адмін-прав), опційний ярлик і чисте видалення зі збереженням профілів.</p><div class="dl-meta">VisioNAT-2.4.0-windows-setup.exe · 2476239 B</div><a class="btn btn-primary" href="https://github.com/NatOdUa/VisioNAT/releases/download/v2.4.0/VisioNAT-2.4.0-windows-setup.exe" rel="noopener noreferrer">Завантажити Setup (.exe)</a></article><article class="dl-card"><h3>Portable ZIP</h3><p>Без встановлення. Розпакуй у будь-яку папку з правом запису та запусти VisioNAT.exe — profiles.ini поруч.</p><div class="dl-meta">VisioNAT-2.4.0-windows-portable.zip · 466632 B</div><a class="btn btn-secondary" href="https://github.com/NatOdUa/VisioNAT/releases/download/v2.4.0/VisioNAT-2.4.0-windows-portable.zip" rel="noopener noreferrer">Завантажити Portable</a></article><article class="dl-card"><h3>Scoop (офіційний бакет)</h3><p>Встановлення та оновлення прямо зараз із нашого живого Scoop-бакету. Маніфест WinGet готовий у репо (чекає PR у winget-pkgs).</p><div class="dl-meta">scoop bucket add natodua https://github.com/NatOdUa/scoop-bucket<br>scoop install natodua/visionat</div><a class="btn btn-secondary" href="https://github.com/NatOdUa/scoop-bucket" target="_blank" rel="noopener noreferrer">Відкрити Scoop-бакет</a></article></div>
+        <div class="hash-box"><div class="hash-head"><strong>Контрольні суми SHA-256 (v2.4.0)</strong><div class="hash-actions"><button type="button" class="btn btn-secondary btn-sm" data-copy="Get-FileHash .\VisioNAT-2.4.0-windows-setup.exe -Algorithm SHA256">Копіювати команду перевірки</button><a class="btn btn-ghost btn-sm" href="https://github.com/NatOdUa/VisioNAT/releases/download/v2.4.0/SHA256SUMS_v2.4.0.txt" target="_blank" rel="noopener noreferrer">SHA256SUMS_v2.4.0.txt</a></div></div><div class="hash-list"><div><span>VisioNAT-2.4.0-windows-setup.exe:</span> <code>4208100B203802C4D6389DD0BBBADF8E223FA7ABFF3C24346B8FEF4DFD0A37FF</code></div><div><span>VisioNAT-2.4.0-windows-portable.zip:</span> <code>E867256704CA87C01B6AF6CDB4B1879F2E90872E6B7AF0E50D9F3B7232592A16</code></div></div></div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="faq">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">FAQ</span>
+          <h2>Часті запитання</h2>
+        </div>
+        <div class="faq-list"><details class="faq-item"><summary>Windows SmartScreen показав попередження — це безпечно?</summary><p>Так. VisioNAT — незалежний open-source проєкт без дорогого EV-сертифіката підпису. Код відкритий на GitHub, хеші SHA-256 перевіряються; натисни «Докладніше» → «Виконати в будь-якому разі».</p></details><details class="faq-item"><summary>Програма впроваджується в ігри? Не заблокує античит?</summary><p>Немає DLL-інжекцій і перехоплень DirectX/Vulkan — використовується лише системний Win32 GDI SetDeviceGammaRamp на весь монітор. Проте гарантувати політику кожного видавця неможливо.</p></details><details class="faq-item"><summary>Чому гама не застосовується на HDR-моніторі?</summary><p>GDI-таблиці Windows некоректно працюють з HDR-виводом. SDR Guard навмисно блокує запис, щоб не зіпсувати зображення.</p></details><details class="faq-item"><summary>Як гарантовано повернути початкові кольори?</summary><p>Натисни Ctrl+F10 (Майстер ВИМК), кнопку «Повернути кольори» або закрий програму через трей — відновиться точне початкове калібрування.</p></details><details class="faq-item"><summary>Що станеться, якщо вимкнуть світло або зависне ПК?</summary><p>VisioNAT веде локальний WAL-журнал. Під час наступного запуску він мовчки поверне початкове калібрування без зайвих вікон.</p></details><details class="faq-item"><summary>Чи є телеметрія або обов’язковий акаунт?</summary><p>Ні. Усе зберігається локально. Перевірка оновлень вимкнена за замовчуванням і запитує лише маленький файл версії за твоїм бажанням.</p></details></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <strong>VisioNAT v2.4.0 • NAT (nertyog)</strong>
+        <span>Безкоштовно та open source за ліцензією MIT. Проєкт NAT.</span>
+        <span><a href="mailto:info@nat.od.ua">info@nat.od.ua</a></span>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/NatOdUa/VisioNAT/releases" target="_blank" rel="noopener noreferrer">Релізи GitHub</a>
+        <a href="https://github.com/NatOdUa/VisioNAT/issues" target="_blank" rel="noopener noreferrer">Issues</a>
+        <a href="https://github.com/NatOdUa/VisioNAT" target="_blank" rel="noopener noreferrer">Вихідний код</a>
+        <a href="support/index.html">Сторінка підтримки</a>
+        <button type="button" class="btn btn-primary btn-sm" data-open-support>♥ Підтримати проєкт</button>
+      </div>
+    </div>
+  </footer>
+
+  <dialog id="media-dialog" class="nat-dialog dialog-wide" closedby="any" aria-labelledby="media-dialog-title"><div class="dialog-head"><h2 id="media-dialog-title">Демо VisioNAT v2.4.0</h2><form method="dialog"><button type="submit" class="dialog-close">Закрити</button></form></div><div class="dialog-body" id="media-dialog-body"></div></dialog>
+  <dialog id="support-dialog" class="nat-dialog dialog-wide" closedby="any" aria-labelledby="support-dialog-title"><div class="dialog-head"><h2 id="support-dialog-title">Підтримати проєкт</h2><form method="dialog"><button type="submit" class="dialog-close">Закрити</button></form></div><div class="dialog-body"><div class="support-warn">Use only the specified network and token. Transfers cannot normally be reversed.</div><div class="support-grid"><article class="support-item"><img src="../assets/support-qr/binance_pay.png" width="132" height="132" alt="QR — Binance Pay" loading="lazy"><div class="support-title">Binance Pay</div><div class="support-addr">https://app.binance.com/uni-qr/Vpgf4oHY</div><a class="btn btn-secondary btn-sm" href="https://app.binance.com/uni-qr/Vpgf4oHY" target="_blank" rel="noopener noreferrer">Open</a></article><article class="support-item"><img src="../assets/support-qr/tron.png" width="132" height="132" alt="QR — TRON (TRC20)" loading="lazy"><div class="support-title">TRON (TRC20)</div><div class="support-assets">USDT, TRX</div><div class="support-addr">TC5J5mBPtzREKvNhqjxrZQnxrt73rzGNKo</div><button type="button" class="btn btn-secondary btn-sm" data-copy="TC5J5mBPtzREKvNhqjxrZQnxrt73rzGNKo">Копіювати</button></article><article class="support-item"><img src="../assets/support-qr/bsc.png" width="132" height="132" alt="QR — BNB Smart Chain (BEP20)" loading="lazy"><div class="support-title">BNB Smart Chain (BEP20)</div><div class="support-assets">USDT, BNB</div><div class="support-addr">0xbe5bb87100E046BAd24E3d6f5dbbE8af245D90D3</div><button type="button" class="btn btn-secondary btn-sm" data-copy="0xbe5bb87100E046BAd24E3d6f5dbbE8af245D90D3">Копіювати</button></article><article class="support-item"><img src="../assets/support-qr/ton.png" width="132" height="132" alt="QR — TON" loading="lazy"><div class="support-title">TON</div><div class="support-assets">USDT, GRAM</div><div class="support-addr">UQCbe--CkC1UTsYR5EIHMI9LPOQHlTlp-dSZuEBBKibJcKbv</div><button type="button" class="btn btn-secondary btn-sm" data-copy="UQCbe--CkC1UTsYR5EIHMI9LPOQHlTlp-dSZuEBBKibJcKbv">Копіювати</button></article><article class="support-item"><img src="../assets/support-qr/btc.png" width="132" height="132" alt="QR — Bitcoin" loading="lazy"><div class="support-title">Bitcoin</div><div class="support-assets">BTC</div><div class="support-addr">bc1qq605qg2p6w6986a2hxvumnr6rwae77sxsq7xwz</div><button type="button" class="btn btn-secondary btn-sm" data-copy="bc1qq605qg2p6w6986a2hxvumnr6rwae77sxsq7xwz">Копіювати</button></article><article class="support-item"><img src="../assets/support-qr/xmr.png" width="132" height="132" alt="QR — Monero" loading="lazy"><div class="support-title">Monero</div><div class="support-assets">XMR</div><div class="support-addr">43DeizbhvZeCaMhu8gHdxjAynQmmQkSrRMezv8cKhZPDi9TFcWvadZr39Xxm1H3CFR6QtGJmysVXpZBgNHBEcogdDNMqdzp</div><button type="button" class="btn btn-secondary btn-sm" data-copy="43DeizbhvZeCaMhu8gHdxjAynQmmQkSrRMezv8cKhZPDi9TFcWvadZr39Xxm1H3CFR6QtGJmysVXpZBgNHBEcogdDNMqdzp">Копіювати</button></article><article class="support-item"><img src="../assets/support-qr/eth.png" width="132" height="132" alt="QR — Ethereum (ERC20)" loading="lazy"><div class="support-title">Ethereum (ERC20)</div><div class="support-assets">ETH, USDT, USDC</div><div class="support-addr">0xbe5bb87100E046BAd24E3d6f5dbbE8af245D90D3</div><button type="button" class="btn btn-secondary btn-sm" data-copy="0xbe5bb87100E046BAd24E3d6f5dbbE8af245D90D3">Копіювати</button></article><article class="support-item"><img src="../assets/support-qr/sol.png" width="132" height="132" alt="QR — Solana" loading="lazy"><div class="support-title">Solana</div><div class="support-assets">SOL, USDC, USDT</div><div class="support-addr">AVKecPguXfXt3BVLBMUQ9DZtSFxxHfZ77TWXYzWtGQYY</div><button type="button" class="btn btn-secondary btn-sm" data-copy="AVKecPguXfXt3BVLBMUQ9DZtSFxxHfZ77TWXYzWtGQYY">Копіювати</button></article><article class="support-item"><img src="../assets/support-qr/base.png" width="132" height="132" alt="QR — Base" loading="lazy"><div class="support-title">Base</div><div class="support-assets">ETH, USDC</div><div class="support-addr">0xbe5bb87100E046BAd24E3d6f5dbbE8af245D90D3</div><button type="button" class="btn btn-secondary btn-sm" data-copy="0xbe5bb87100E046BAd24E3d6f5dbbE8af245D90D3">Копіювати</button></article><article class="support-item"><img src="../assets/support-qr/arb.png" width="132" height="132" alt="QR — Arbitrum One" loading="lazy"><div class="support-title">Arbitrum One</div><div class="support-assets">ETH, ARB, USDT, USDC</div><div class="support-addr">0xbe5bb87100E046BAd24E3d6f5dbbE8af245D90D3</div><button type="button" class="btn btn-secondary btn-sm" data-copy="0xbe5bb87100E046BAd24E3d6f5dbbE8af245D90D3">Копіювати</button></article><article class="support-item"><img src="../assets/support-qr/pol.png" width="132" height="132" alt="QR — Polygon PoS" loading="lazy"><div class="support-title">Polygon PoS</div><div class="support-assets">POL, USDC</div><div class="support-addr">0xbe5bb87100E046BAd24E3d6f5dbbE8af245D90D3</div><button type="button" class="btn btn-secondary btn-sm" data-copy="0xbe5bb87100E046BAd24E3d6f5dbbE8af245D90D3">Копіювати</button></article><article class="support-item"><img src="../assets/support-qr/ltc.png" width="132" height="132" alt="QR — Litecoin" loading="lazy"><div class="support-title">Litecoin</div><div class="support-assets">LTC</div><div class="support-addr">ltc1q5zuc7hrqfcm5ju5sj3r35ftcr9f4drepaz252a</div><button type="button" class="btn btn-secondary btn-sm" data-copy="ltc1q5zuc7hrqfcm5ju5sj3r35ftcr9f4drepaz252a">Копіювати</button></article><article class="support-item"><img src="../assets/support-qr/doge.png" width="132" height="132" alt="QR — Dogecoin" loading="lazy"><div class="support-title">Dogecoin</div><div class="support-assets">DOGE</div><div class="support-addr">DD7zqsgkqHXrDLJPCyi79CqDYqYUYTPSs8</div><button type="button" class="btn btn-secondary btn-sm" data-copy="DD7zqsgkqHXrDLJPCyi79CqDYqYUYTPSs8">Копіювати</button></article><article class="support-item"><img src="../assets/support-qr/zec.png" width="132" height="132" alt="QR — Zcash" loading="lazy"><div class="support-title">Zcash</div><div class="support-assets">ZEC</div><div class="support-addr">u1rcw8g70hxvqkjd00jdg5eyqsp4rv6cpapuzpsdt0zv8y5sdt2d536kp809ujnn0yzdaz78rckyyy7nlh3fzsmcn73fw00twh0qjrc4cs</div><button type="button" class="btn btn-secondary btn-sm" data-copy="u1rcw8g70hxvqkjd00jdg5eyqsp4rv6cpapuzpsdt0zv8y5sdt2d536kp809ujnn0yzdaz78rckyyy7nlh3fzsmcn73fw00twh0qjrc4cs">Копіювати</button></article></div></div></dialog>
+  <div id="nat-toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <script src="../assets/app.js?v=2.4.0" defer></script>
+</body>
+</html>

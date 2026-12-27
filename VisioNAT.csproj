@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <LangVersion>5</LangVersion>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <ApplicationIcon>app_icon.ico</ApplicationIcon>
+    <AssemblyName>VisioNAT</AssemblyName>
+    <RootNamespace>VisioNAT</RootNamespace>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <Deterministic>true</Deterministic>
+    <Optimize>true</Optimize>
+    <DefineConstants Condition="'$(PublicRelease)'=='true'">VISIONAT_PUBLIC_RELEASE;VISIONAT_PMV2_RELEASE</DefineConstants>
+    <DefineConstants Condition="'$(DevBuild)'=='true'">NATVISION_DEV</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="src\*.cs" />
+    <Reference Include="Accessibility" />
+  </ItemGroup>
+</Project>
