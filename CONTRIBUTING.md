@@ -1,0 +1,3 @@
+# Contributing
+
+Open an issue before changing hardware behavior. Work in a separate branch with one logical change per PR; describe affected backends and rollback. Keep C# 5 syntax (`/langversion:5`), run all offline tests, add focused regressions, and preserve legacy fixtures. Do not weaken baseline ownership, HDR guards, or restore semantics. Do not run live hardware tests automatically. Public screenshots must use sanitized synthetic configs only. Do not commit secrets, binaries, private audit archives, or personal data. Contributions are submitted under the repository's [MIT License](LICENSE).

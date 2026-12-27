@@ -1,0 +1,29 @@
+# WinGet Manifest (submit to microsoft/winget-pkgs after tagging a GitHub Release)
+PackageIdentifier: NatOdUa.VisioNAT
+PackageVersion: 2.4.1
+PackageLocale: en-US
+Publisher: NAT (nertyog)
+PublisherUrl: https://github.com/NatOdUa
+PackageName: VisioNAT
+PackageUrl: https://github.com/NatOdUa/VisioNAT
+License: MIT
+LicenseUrl: https://github.com/NatOdUa/VisioNAT/blob/main/LICENSE
+ShortDescription: Lightweight Windows SDR display gamma, brightness, contrast and per-app LUT color control tray utility
+Moniker: visionat
+Tags:
+  - gamma
+  - lut
+  - display
+  - color
+  - gaming
+  - tray
+  - windows-11
+  - sdr
+Installers:
+  - Architecture: x64
+    InstallerType: inno
+    Scope: user
+    InstallerUrl: https://github.com/NatOdUa/VisioNAT/releases/download/v2.4.1/VisioNAT-2.4.1-windows-setup.exe
+    InstallerSha256: 1F07B67FAB38C59C3DD2BAAA484A269B127F82ED2FED0BFA5B62F852DED9E971
+ManifestType: singleton
+ManifestVersion: 1.6.0
