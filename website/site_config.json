@@ -1,0 +1,21 @@
+{
+    "website":  "https://visionat.nat.od.ua/",
+    "repository":  "https://github.com/NatOdUa/VisioNAT",
+    "links_verified":  true,
+    "release":  {
+                    "version":  "2.5.0",
+                    "assets":  [
+                                   {
+                                       "kind":  "setup",
+                                       "size":  2490803,
+                                       "sha256":  "e9c71a4c0fa84ad49cd8c837d627be972ed9cafc2dcc5ee2d6a7c4bc0278ed6b"
+                                   },
+                                   {
+                                       "kind":  "portable",
+                                       "size":  485613,
+                                       "sha256":  "e2688d5141613fa3c1f8280f52e689b9d457f0eaba40906ef540af166d96cb30"
+                                   }
+                               ]
+                },
+    "support_enabled":  true
+}

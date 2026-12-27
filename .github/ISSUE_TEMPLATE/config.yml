@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Documentation & Troubleshooting
+    url: https://github.com/NatOdUa/VisioNAT/blob/main/docs/TROUBLESHOOTING.md
+    about: Read installation instructions, compatibility notes, and troubleshooting guides.
+  - name: Project Support
+    url: https://github.com/NatOdUa/VisioNAT/blob/main/SUPPORT.md
+    about: Official support and donation details for VisioNAT.
